@@ -193,6 +193,10 @@ $(buildroot_initramfs_wrkdir)/.config: $(buildroot_srcdir)
 	cp $(buildroot_initramfs_config) $@
 	$(MAKE) -C $< RISCV=$(RISCV) O=$(buildroot_initramfs_wrkdir) olddefconfig
 
+.PHONY buildroot_initramfs_sdk:
+buildroot_initramfs_sdk: $(buildroot_srcdir) $(buildroot_initramfs_wrkdir)/.config $(buildroot_initramfs_config)
+	$(MAKE) -C $< RISCV=$(RISCV) O=$(buildroot_initramfs_wrkdir) sdk
+
 # buildroot_initramfs provides gcc
 $(buildroot_initramfs_tar): $(buildroot_srcdir) $(buildroot_initramfs_wrkdir)/.config $(buildroot_initramfs_config)
 	$(MAKE) -C $< RISCV=$(RISCV) O=$(buildroot_initramfs_wrkdir)
