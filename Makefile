@@ -22,9 +22,9 @@ buildroot_initramfs_wrkdir := $(wrkdir)/buildroot_initramfs
 # TODO: make RISCV be able to be set to alternate toolchain path
 RISCV ?= $(buildroot_initramfs_wrkdir)/host
 RVPATH := $(RISCV)/bin:$(PATH)
-target := riscv64-buildroot-linux-gnu
+TARGET ?= riscv64-buildroot-linux-gnu
 
-CROSS_COMPILE := $(RISCV)/bin/$(target)-
+CROSS_COMPILE := $(RISCV)/bin/$(TARGET)-
 
 buildroot_initramfs_tar := $(buildroot_initramfs_wrkdir)/images/rootfs.tar
 buildroot_initramfs_config := $(confdir)/buildroot_initramfs_config
