@@ -293,7 +293,8 @@ initrd: $(initramfs)
 $(initramfs).d: $(buildroot_initramfs_sysroot)
 	$(linux_srcdir)/usr/gen_initramfs_list.sh -l $(confdir)/initramfs.txt $(buildroot_initramfs_sysroot) > $@
 
-$(initramfs): $(buildroot_initramfs_sysroot) $(vmlinux) vpudriver-build $(version) $(perf_tool_wrkdir)/perf
+#$(initramfs): $(buildroot_initramfs_sysroot) $(vmlinux) vpudriver-build $(version) $(perf_tool_wrkdir)/perf
+$(initramfs): $(buildroot_initramfs_sysroot) $(vmlinux) $(version)
 	cp -r $(module_install_path)/lib/modules $(buildroot_initramfs_sysroot)/lib/
 ifeq ($(HWBOARD_CONFIG), debug)
 	cp $(perf_tool_wrkdir)/perf $(buildroot_initramfs_sysroot)/usr/bin/
